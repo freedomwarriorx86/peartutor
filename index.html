@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PearTutor</title>
-<meta name="claude:search" content="PearTutor is a peer tutoring app where students trade help instead of paying for it. Students list what they can teach and what they need, and the app ranks swap partners, books sessions in a weekly lunch and after-school grid, posts quick asks for help as shelf-tag cards, has direct and study-group chat with session requests, suggests study groups where tutors are scarce, awards sticker badges, and keeps hours given and received in balance. It looks like a produce aisle: every student is an oval fruit sticker, the top bar is a striped fruit-stand awning, the top match is a big illustrated pear with the match score on it, in pear yellow, leaf green and red-pear blush.">
+<meta name="claude:search" content="PearTutor is a peer tutoring app where students trade help instead of paying for it. Students list what they can teach and what they need, and the app ranks swap partners, books sessions in a weekly lunch and after-school grid, posts quick asks for help as shelf-tag cards, has direct and study-group chat with session requests, suggests study groups where tutors are scarce, awards sticker badges, rates tutors per subject with a chess-style Elo leaderboard, has a light and dark switch, and keeps hours given and received in balance. It looks like a produce aisle: every student is an oval fruit sticker, the top bar is a striped fruit-stand awning, the top match is a big illustrated pear with the match score on it, in pear yellow, leaf green and red-pear blush.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232f5b33'/%3E%3Cpath d='M20 9c-3.6 0-5.6 2.7-5.6 6 0 2.6-1.2 4-3 6C9.6 23.1 8 25.4 8 28.8 8 34.4 13.3 38 20 38s12-3.6 12-9.2c0-3.4-1.6-5.7-3.4-7.8-1.8-2-3-3.4-3-6 0-3.3-2-6-5.6-6z' transform='translate(5 1.5) scale(.75)' fill='%23dfe46a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -58,6 +58,13 @@ label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
 .scale .beam{transform-box:view-box;transform-origin:28px 16px}
 .scale b{display:block;font:400 20px/1 var(--disp);margin-bottom:3px}
 .scale small{display:none}
+.thm{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.thm:hover{background:light-dark(#1c24140f,#ffffff12)}
+.thm:focus-visible{outline:3px solid var(--focus)}
+.thm svg{width:22px;height:22px}
+.thm .sun,.thm.dk .moon{display:none}.thm.dk .sun{display:inline}
+html.vt-theme .bar,html.vt-theme .tabs,html.vt-theme main{view-transition-name:none}
+html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .meCard{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:4px 14px 4px 10px;border-radius:999px;font-weight:600;min-height:44px}
 .meCard:hover{background:light-dark(#1c24140f,#ffffff0d)}
 .meCard:focus-visible{outline:3px solid var(--focus)}
@@ -271,6 +278,36 @@ section[data-view]{display:none}section[data-view].on{display:block}
 .tk p{font-size:17px;line-height:1.45}
 .tk .who{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);margin-top:auto}
 button.danger{color:var(--blush);margin-left:auto}
+/* ratings */
+.elo{font:400 15px/1 var(--disp);color:var(--teach);white-space:nowrap}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:light-dark(#1c241410,#ffffff10)}
+.seg button{background:none;color:var(--ink);min-height:40px;padding:0 18px}
+.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 2px 6px #1c241426}
+.lbtop{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:12px 32px;align-items:end;margin-bottom:20px}
+.lbtop label{margin-top:0}
+.lbtop p{max-width:64ch;font-size:15px;color:var(--mute)}
+.lbl{background:var(--panel);border-radius:22px;padding:6px 22px}
+.lbr{display:grid;grid-template-columns:2.4em auto minmax(0,1fr) 8.5em 6em 6.5em;gap:10px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.lbr:last-child{border:0}
+.lbr.me{background:light-dark(#f1f4c8,#243019);margin:0 -22px;padding-inline:22px}
+.rk{width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;font:400 18px var(--disp);background:var(--soft)}
+.lbr:first-child .rk{background:var(--pear);color:var(--pearink)}
+.lbr b{display:block;font-weight:600}
+.lbr .mute{font-size:14px}
+.tr{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.tr i{width:12px;height:15px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;flex:none;box-shadow:0 0 0 1.5px #1c241433}
+.rt{font:400 28px/1 var(--disp);text-align:right;white-space:nowrap}
+.rt small{display:block;font:600 13px "Instrument Sans",system-ui,sans-serif;margin-top:5px}
+.up{color:var(--teach)}.dn{color:var(--blush)}
+.myr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:18px}
+.rc{background:var(--panel);border-radius:22px;padding:20px;display:grid;gap:8px}
+.rc .k{font-weight:600}
+.rc b{font:400 48px/1 var(--disp)}
+.spark{display:flex;align-items:flex-end;gap:4px;height:34px}
+.spark i{width:10px;border-radius:3px;background:var(--teach)}
+.spark i.dn{background:var(--blush)}
+.rated{font-size:14px;color:var(--mute);white-space:nowrap}
+.rated b{color:light-dark(#c98a00,#ffc94a);font-weight:400;letter-spacing:1px}
 dialog{border:0;border-radius:24px;padding:0;background:var(--panel);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
 dialog::backdrop{background:#16220f99}
 dialog form{padding:24px}
@@ -313,7 +350,9 @@ body[data-view=chat] #toast{bottom:auto;top:96px}
 }
 @media(max-width:560px){
  .scale small,.meCard .mn{display:none}.scale{padding:0 4px}.meCard{padding:4px}.bar .wrap{flex-wrap:nowrap;min-height:66px}.brand{font-size:24px}
- .srch,.askform{grid-template-columns:minmax(0,1fr)}
+ .srch,.askform,.lbtop{grid-template-columns:minmax(0,1fr)}
+ .lbr{grid-template-columns:2.4em auto minmax(0,1fr) auto}.lbr .tr,.lbr .lbb{display:none}
+ .scale svg{display:none}
  .br{grid-template-columns:minmax(0,1fr) 6.5em minmax(0,1fr);gap:8px}
  .br .sub{font-size:14px}
  .slot{min-height:72px;padding:7px}
@@ -365,6 +404,7 @@ body[data-view=chat] #toast{bottom:auto;top:96px}
  </nav>
  <div class="right">
   <div class="scale" id="wallet" role="img" title="Swap balance"><svg viewBox="0 0 56 34" aria-hidden="true"><path d="M28 17 21 33h14z" fill="currentColor" opacity=".85"/><g class="beam" id="beam"><path d="M4 16h48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M6 16v-4M50 16v-4" stroke="currentColor" stroke-width="2"/><path d="M6 1.5c-1.6 0-2.4 1.2-2.4 2.5 0 1-.6 1.6-1.3 2.4C1.6 7.3 1 8.2 1 9.6 1 11.8 3.2 13 6 13s5-1.2 5-3.4c0-1.4-.6-2.3-1.3-3.2C9 5.6 8.4 5 8.4 4 8.4 2.7 7.6 1.5 6 1.5z" style="fill:var(--teach)"/><path d="M50 1.5c-1.6 0-2.4 1.2-2.4 2.5 0 1-.6 1.6-1.3 2.4-.7.9-1.3 1.8-1.3 3.2 0 2.2 2.2 3.4 5 3.4s5-1.2 5-3.4c0-1.4-.6-2.3-1.3-3.2C53 5.6 52.4 5 52.4 4c0-1.3-.8-2.5-2.4-2.5z" style="fill:var(--blush)"/></g></svg><span><b id="balN"></b><small id="balS"></small></span></div>
+  <button class="thm" type="button" id="thm" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="moon" d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
   <button class="meCard" type="button" id="meCard"></button>
  </div>
 </div></header>
@@ -412,13 +452,19 @@ body[data-view=chat] #toast{bottom:auto;top:96px}
 </div></section>
 
 <section data-view="students"><div class="wrap">
- <div class="head"><div><h2>Students</h2><p>Everyone in the swap, with what they teach and what they're stuck on.</p></div></div>
+ <div class="head"><div><h2>Students</h2><p>Everyone in the swap, with what they teach, what they're stuck on and how their tutoring is rated.</p></div><div class="seg" id="sseg"><button type="button" data-sv="all" aria-pressed="true">Everyone</button><button type="button" data-sv="lb" aria-pressed="false">Leaderboard</button></div></div>
+ <div id="lb" hidden>
+  <div class="lbtop"><div><label for="lbSub">Subject</label><select id="lbSub"></select></div><p>Ratings work like chess Elo. Each rated session is a game against the average tutor in that subject: a better result than expected raises the rating, a worse one lowers it, and new tutors move faster. A ? means fewer than five rated sessions. Seedling is under 1200, Sprout from 1200, Ripe from 1350, Golden pear from 1500.</p></div>
+  <div class="lbl" id="lbList"></div>
+ </div>
+ <div id="allStu">
  <div class="srch">
   <div><label for="q">Search</label><input id="q" type="search" placeholder="Name or subject"></div>
   <div><label for="qs">Can teach</label><select id="qs"></select></div>
   <button type="button" id="addStu">Add a student</button>
  </div>
  <div class="people" id="people"></div>
+ </div>
 </div></section>
 
 <section data-view="insights"><div class="wrap">
@@ -432,6 +478,9 @@ body[data-view=chat] #toast{bottom:auto;top:96px}
 <section data-view="you"><div class="wrap">
  <div class="youhead" id="youHead"></div>
  <div class="figs" id="youFigs"></div>
+ <h3 class="sec" style="margin-top:0">Your tutor ratings</h3><p class="mute">Students rate you after each session you teach. Bars show your last few changes.</p>
+ <div class="myr" id="myRatings"></div>
+ <h3 class="sec">Your profile</h3>
  <dl class="prof" id="youProf"></dl>
  <h3 class="sec">Thank-you notes</h3><p class="mute">From students you have helped.</p>
  <div class="thanks" id="thanks"></div>
@@ -455,7 +504,7 @@ body[data-view=chat] #toast{bottom:auto;top:96px}
 <dialog id="ddlg"><form id="df" method="dialog">
  <h3>How did it go?</h3>
  <p class="hint" id="dWhat"></p>
- <label>Rating</label><div class="dstars" id="dStars"></div>
+ <label id="dRateL">Rating</label><div class="dstars" id="dStars"></div><p class="hint" id="dElo"></p>
  <label for="dNote">What did you cover?</label><textarea id="dNote" rows="3" placeholder="e.g. Three titration problems and the mole ratio trick"></textarea>
  <div class="btns"><button type="submit">Save session</button><button type="button" class="ghost" id="dCancel">Cancel</button></div>
 </form></dialog>
@@ -514,8 +563,10 @@ function sample(){
   ['Noah Fischer',11,[['Biology',2]],['Chemistry','Physics','Precalculus'],['Tue-A','Thu-A']],
   ['Zara Ahmed',10,[['Geometry',3],['Biology',3]],['French','Chemistry'],['Mon-L','Wed-L','Thu-A']]
  ].map(([name,grade,t,n,sl],i)=>({id:'s'+i,name,grade,teach:t.map(([s,c])=>({s,c})),need:n,slots:sl,sample:true}));
+ const elo={};P.forEach(p=>p.teach.forEach(t=>{const h=hsh(p.name+t.s);elo[p.id+'|'+t.s]={r:1110+t.c*75+h%90-45,n:2+h%13,h:[0,1,2,3,4].map(k=>(hsh(p.name+t.s+k)%41)-18)}}));
+ elo['me|Algebra II']={r:1286,n:8,h:[12,-7,18,9,15]};elo['me|Biology']={r:1172,n:3,h:[-9,14,-6]};
  return{me:{name:'Alex Rivera',grade:10,teach:[{s:'Algebra II',c:3},{s:'Biology',c:2}],need:['Spanish','Chemistry'],slots:['Mon-L','Tue-A','Wed-L','Thu-A'],sample:true},
-  people:P,skipped:[],
+  people:P,skipped:[],elo,
   groups:[{id:'g1',sub:'Spanish',slot:'Wed-A',members:['me','s0','s3','s4','s7'],tutors:2,by:'s0',sample:true}],
   thanks:[{from:'s0',text:'Your Algebra II help got me through the quiz. The factoring trick finally clicked.'},{from:'s3',text:'Thanks for walking me through cell division twice. I actually remember it now.'}],
   chats:[{id:'c2',kind:'dm',pid:'s1',unread:2,at:5,msgs:[{from:'s1',text:'Hey! The app says we\'re a 94% match. Chemistry for Algebra II?',t:'9:40 AM'},{from:'s1',kind:'prop',sub:'Chemistry',slot:'Tue-A',hrs:1,dir:'get',st:'open',t:'9:41 AM'}]},
@@ -527,15 +578,28 @@ function sample(){
    {id:'a3',pid:'me',sub:'Spanish',text:'Subjunctive practice for the oral exam',slot:'Fri-L',offers:['s0','s3'],status:'open',sample:true},
    {id:'a4',pid:'s1',sub:'Algebra II',text:'Log rules before Wednesday\'s test',slot:'Wed-L',offers:[],status:'open',sample:true},
    {id:'a5',pid:'s5',sub:'Geometry',text:'Proofs with similar triangles',slot:'Thu-A',offers:[],status:'open',sample:true}],
-  sessions:[{id:'x1',pid:'s0',sub:'Algebra II',slot:'Mon-L',hrs:1,dir:'give',status:'done',rating:5,sample:true},
-   {id:'x2',pid:'s0',sub:'Spanish',slot:'Thu-A',hrs:1,dir:'get',status:'done',rating:4,sample:true},
+  sessions:[{id:'x1',pid:'s0',sub:'Algebra II',slot:'Mon-L',hrs:1,dir:'give',status:'done',theyRated:5,themD:15,sample:true},
+   {id:'x2',pid:'s0',sub:'Spanish',slot:'Thu-A',hrs:1,dir:'get',status:'done',rating:4,eloD:6,sample:true},
    {id:'x3',pid:'s1',sub:'Chemistry',slot:'Thu-A',hrs:1.5,dir:'get',status:'done',sample:true},
    {id:'x4',pid:'s3',sub:'Biology',slot:'Mon-L',hrs:1,dir:'give',status:'booked',sample:true},
    {id:'x5',pid:'s9',sub:'Biology',slot:'Wed-L',hrs:1,dir:'give',status:'pending',sample:true}]};
 }
 let S={me:{name:'',grade:10,teach:[],need:[],slots:[]},people:[],sessions:[],skipped:[],asks:[],groups:[],chats:[],thanks:[]};
+const ELO0=1200,eloK=n=>n<5?40:n<15?24:16;
+const eloOf=(pid,sub)=>S.elo[pid+'|'+sub];
+const fieldAvg=(sub,excl)=>{const v=Object.entries(S.elo).filter(([k])=>k.slice(k.indexOf('|')+1)===sub&&k!==excl).map(([,e])=>e.r);return v.length?v.reduce((a,b)=>a+b,0)/v.length:ELO0};
+function eloDelta(key,stars){const e=S.elo[key]||{r:ELO0,n:0},E=1/(1+10**((fieldAvg(key.slice(key.indexOf('|')+1),key)-e.r)/400));return Math.round(eloK(e.n)*((stars-1)/4-E))}
+function eloApply(key,d){const e=S.elo[key]||(S.elo[key]={r:ELO0,n:0,h:[]});e.r+=d;e.n++;e.h=[...(e.h||[]),d].slice(-8)}
+function eloRevert(key,d){const e=S.elo[key];if(!e)return;e.r-=d;e.n=Math.max(0,e.n-1);e.h=(e.h||[]).slice(0,-1)}
+const tierOf=r=>r>=1500?'Golden pear':r>=1350?'Ripe':r>=1200?'Sprout':'Seedling';
+const tierHue=r=>r>=1500?'#f6d27a':r>=1350?'#dfe46a':r>=1200?'#b9dc8a':'#a9d7c5';
+const eloTxt=e=>e?`${e.r}${e.n<5?'?':''}`:'Unrated';
+const sgn=d=>(d>=0?'+':'\u2212')+Math.abs(d);
+function rateTutor(x,stars){const key=x.pid+'|'+x.sub;if(x.eloD!=null)eloRevert(key,x.eloD);const before=S.elo[key]?.r??ELO0,d=eloDelta(key,stars);eloApply(key,d);x.eloD=d;x.rating=stars;return[before,before+d,d]}
+function theyRate(id){setTimeout(()=>{const x=S.sessions.find(s=>s.id===id);if(!x||x.status!=='done'||x.theyRated)return;const st=4+hsh(x.id)%2,key='me|'+x.sub,before=S.elo[key]?.r??ELO0,d=eloDelta(key,st);eloApply(key,d);x.theyRated=st;x.themD=d;render();toast(`${first(nameOf(x.pid))} rated your ${x.sub} session ${st} stars. Your rating ${before} \u2192 ${before+d}.`)},1900)}
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;let lastPend=1e9;
 const bump=()=>{const n=$('pendN');n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump')};
+let studView='all',lbSub='';
 let lastChatView='',cur=null,chatThread=false,prevLen={},lastCur=null,seq=100,fromChat=null,moving=null;
 let afilt='all',dSel=null,dRating=0,gSug={},prevBadges=null;
 let view='matches',filt='all',deck=0,undoStack=[],draft=null,editing=null,tTimer=0,lastHero='';
@@ -543,7 +607,7 @@ let view='matches',filt='all',deck=0,undoStack=[],draft=null,editing=null,tTimer
 function fix(d){
  const o=Object.assign({me:{name:'',grade:10,teach:[],need:[],slots:[]},people:[],sessions:[],skipped:[]},d);
  o.sessions=o.sessions.map(x=>x.status?x:{...x,status:x.done?'done':'booked'});
- o.skipped=o.skipped||[];o.asks=o.asks||[];o.groups=o.groups||[];o.chats=o.chats||[];o.thanks=o.thanks||[];return o;
+ o.skipped=o.skipped||[];o.asks=o.asks||[];o.groups=o.groups||[];o.chats=o.chats||[];o.thanks=o.thanks||[];o.elo=o.elo||{};return o;
 }
 const TEMP=true; // sample mode: nothing is saved, every reload starts from the sample
 const save=()=>{if(TEMP)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -567,7 +631,8 @@ function match(p){
  const two=give.length>0&&getT.length>0;
  const conf=getT.length?Math.max(...getT.map(t=>t.c)):0;
  let pct=(two?55:give.length||getT.length?28:0)+conf*6+Math.min(3,shared.length)*6+Math.min(2,give.length+getT.length-1)*3;
- pct=Math.min(98,pct);
+ const tb=getT.length?Math.max(...getT.map(t=>S.elo[p.id+'|'+t.s]?.r??ELO0)):ELO0;pct+=Math.max(-6,Math.min(6,Math.round((tb-ELO0)/40)));
+ pct=Math.max(1,Math.min(98,pct));
  return{p,give,get:getT.map(t=>t.s),conf,shared,two,pct};
 }
 const allMatches=()=>S.people.map(match).filter(m=>m.give.length||m.get.length).sort((a,b)=>b.pct-a.pct||b.shared.length-a.shared.length);
@@ -650,7 +715,7 @@ function renderMatches(){
    <div class="deck"><span>Match ${deck+1} of ${pool.length}</span>${kind(m)}</div>
    <h1>${esc(m.p.name)}</h1>
    <p class="free">Grade ${esc(m.p.grade)}</p>
-   <div class="trade">${m.give.length?`<p><span>You teach ${f}</span><b>${list(m.give)}</b></p>`:''}${m.get.length?`<p><span>${f} teaches you</span><b>${list(m.get)}</b>${m.conf===3?'<em>Very confident</em>':m.conf===2?'<em>Confident</em>':''}</p>`:''}</div>
+   <div class="trade">${m.give.length?`<p><span>You teach ${f}</span><b>${list(m.give)}</b></p>`:''}${m.get.length?`<p><span>${f} teaches you</span><b>${list(m.get)}</b>${(e=>e?`<em>Rated ${eloTxt(e)}, ${tierOf(e.r)}</em>`:'')(eloOf(m.p.id,m.get[0]))}</p>`:''}</div>
    <p class="free">${freeTxt(m)}</p>
    <div class="btns"><button class="lime" type="button" data-book="${esc(m.p.id)}">Request swap</button><button class="ghost od" type="button" data-msg="${esc(m.p.id)}">Message</button><button class="ghost od" type="button" data-skip="${esc(m.p.id)}">Skip</button>${pool.length>1?`<button class="ghost od" type="button" data-act="next">Next match</button>`:''}</div>
   </div><div class="hpear">${pear(m.pct,S.me.name||'You',m.p.name)}</div>`;
@@ -681,7 +746,7 @@ function renderWeek(){
  const mg=S.groups.filter(g=>g.members.includes('me')).sort((a,b)=>ALLSL.indexOf(a.slot)-ALLSL.indexOf(b.slot));
  $('groups').innerHTML=mg.map(g=>`<li class="up"><span class="pile">${g.members.slice(0,3).map(pid=>stk(nameOf(pid),30)).join('')}</span><div><strong>${esc(g.sub)} study group</strong><span class="when">${esc(slotName(g.slot))}, ${g.members.length} students with ${g.tutors} tutor${g.tutors===1?'':'s'}</span></div><div class="acts"><button class="sm" type="button" data-gchat="${esc(g.id)}">Group chat</button><button class="ghost sm" type="button" data-leave="${esc(g.id)}">Leave</button></div></li>`).join('')||'<li class="mute">No groups yet. Insights suggests some where tutors are scarce.</li>';
  const done=S.sessions.filter(x=>x.status==='done');
- $('history').innerHTML=done.map(x=>{const p=person(x.pid);return`<li>${stk(p?p.name:'?',36)}<div><strong>${esc(x.sub)}</strong> ${x.dir==='give'?'taught to':'learned from'} ${esc(p?first(p.name):'removed')}<span class="when">${fmtH(x.hrs)} ${x.dir==='give'?'given':'received'}</span>${x.note?`<span class="note">${esc(x.note)}</span>`:''}${p?`<button class="link" type="button" data-thank="${esc(x.id)}">Say thanks</button>`:''}</div><span class="stars" aria-label="Rate this session">${[1,2,3,4,5].map(n=>`<button type="button" class="${(x.rating||0)>=n?'on':''}" data-rate="${esc(x.id)}" data-n="${n}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</span></li>`}).join('')||'<li class="mute">Finished sessions show here.</li>';
+ $('history').innerHTML=done.map(x=>{const p=person(x.pid),f=p?first(p.name):'removed',get=x.dir==='get';return`<li>${stk(p?p.name:'?',36)}<div><strong>${esc(x.sub)}</strong> ${get?'learned from':'taught to'} ${esc(f)}<span class="when">${fmtH(x.hrs)} ${get?'received':'given'}${get&&x.eloD!=null?`, ${esc(f)}'s rating <span class="${x.eloD>=0?'up':'dn'}">${sgn(x.eloD)}</span>`:''}${!get&&x.themD!=null?`, your rating <span class="${x.themD>=0?'up':'dn'}">${sgn(x.themD)}</span>`:''}</span>${x.note?`<span class="note">${esc(x.note)}</span>`:''}${p?`<button class="link" type="button" data-thank="${esc(x.id)}">Say thanks</button>`:''}</div>${get?`<span class="stars" aria-label="Rate ${esc(f)} as a tutor">${[1,2,3,4,5].map(n=>`<button type="button" class="${(x.rating||0)>=n?'on':''}" data-rate="${esc(x.id)}" data-n="${n}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</span>`:`<span class="rated">${x.theyRated?`${esc(f)} rated you <b>${'★'.repeat(x.theyRated)}</b>`:'Waiting for rating'}</span>`}</li>`}).join('')||'<li class="mute">Finished sessions show here.</li>';
 }
 
 function renderStudents(){
@@ -690,7 +755,7 @@ function renderStudents(){
  const q=$('q').value.trim().toLowerCase(),sub=$('qs').value;
  const l=S.people.filter(p=>(!q||[p.name,...p.teach.map(t=>t.s),...p.need].join(' ').toLowerCase().includes(q))&&(!sub||p.teach.some(t=>t.s===sub)));
  $('people').innerHTML=l.map(p=>{const m=match(p);return`<div class="pc"><header>${stk(p.name,52)}<div><h3>${esc(p.name)}</h3><span class="mute" style="font-size:14px">Grade ${esc(p.grade)}${m.give.length||m.get.length?`, ${m.pct}% match`:''}</span></div></header>
- <dl><div><dt>Teaches</dt><dd>${p.teach.map(t=>`${esc(t.s)} <span class="cf" aria-label="confidence ${t.c} of 3">${dots(t.c)}</span>`).join(', ')||'<span class="mute">Nothing yet</span>'}</dd></div>
+ <dl><div><dt>Teaches</dt><dd>${p.teach.map(t=>`${esc(t.s)} <span class="cf" aria-label="confidence ${t.c} of 3">${dots(t.c)}</span> <span class="elo" title="${esc(t.s)} tutor rating">${eloTxt(eloOf(p.id,t.s))}</span>`).join(', ')||'<span class="mute">Nothing yet</span>'}</dd></div>
  <div><dt>Stuck on</dt><dd>${p.need.map(esc).join(', ')||'<span class="mute">Nothing yet</span>'}</dd></div>
  <div><dt>Free</dt><dd>${p.slots.length?esc(p.slots.map(slotName).join(', ')):'<span class="mute">Not set</span>'}</dd></div></dl>
  <div class="btns"><button class="sm" type="button" data-book="${esc(p.id)}">Request</button><button class="ghost sm" type="button" data-msg="${esc(p.id)}">Message</button><button class="ghost sm" type="button" data-edit="${esc(p.id)}">Edit</button></div></div>`}).join('')||'<p class="mute">No students match.</p>';
@@ -764,13 +829,18 @@ function renderYou(){
 function openDone(id){
  const x=S.sessions.find(s=>s.id===id);if(!x)return;dSel=id;dRating=0;$('dNote').value='';
  $('dWhat').textContent=`${x.sub} ${x.dir==='give'?'teaching':'with'} ${nameOf(x.pid)}, ${fmtH(x.hrs)}`;
+ const give=x.dir==='give';$('dRateL').hidden=give;$('dStars').hidden=give;$('dRateL').textContent=`Rate ${first(nameOf(x.pid))} as a ${x.sub} tutor`;
+ $('dElo').textContent=give?`${first(nameOf(x.pid))} will rate your tutoring, and your ${x.sub} rating updates when they do.`:'';
  drawStars();$('ddlg').showModal();
 }
-function drawStars(){$('dStars').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="${dRating>=n?'on':''}" data-ds="${n}" aria-label="${n} star${n>1?'s':''}" aria-pressed="${dRating===n}">★</button>`).join('')}
+function drawStars(){const x=S.sessions.find(s=>s.id===dSel);if(x&&x.dir==='get'&&dRating){const key=x.pid+'|'+x.sub,b=S.elo[key]?.r??ELO0,dd=eloDelta(key,dRating);$('dElo').textContent=`This moves ${first(nameOf(x.pid))}'s ${x.sub} rating ${b} \u2192 ${b+dd} (${sgn(dd)}).`}
+ $('dStars').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="${dRating>=n?'on':''}" data-ds="${n}" aria-label="${n} star${n>1?'s':''}" aria-pressed="${dRating===n}">★</button>`).join('')}
 $('dStars').addEventListener('click',e=>{const b=e.target.closest('[data-ds]');if(!b)return;dRating=+b.dataset.ds;drawStars();const nb=$('dStars').querySelector(`[data-ds="${dRating}"]`);nb.focus();if(!RM())nb.animate([{transform:'scale(1.8) rotate(-20deg)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.6,.5,1)'})});
 $('dCancel').addEventListener('click',()=>$('ddlg').close());
 $('df').addEventListener('submit',e=>{e.preventDefault();const id=dSel,note=$('dNote').value.trim(),rt=dRating;
- change(()=>{const x=S.sessions.find(s=>s.id===id);if(!x)return;x.status='done';if(rt)x.rating=rt;if(note)x.note=note},'Session saved to Done.');$('ddlg').close()});
+ let r=null;const x0=S.sessions.find(s=>s.id===id);
+ change(()=>{const x=S.sessions.find(s=>s.id===id);if(!x)return;x.status='done';if(note)x.note=note;if(rt&&x.dir==='get')r=rateTutor(x,rt)});
+ toast(r?`Saved. ${first(nameOf(x0.pid))}'s ${x0.sub} rating ${r[0]} \u2192 ${r[1]}.`:'Session saved to Done.',true);$('ddlg').close();if(x0&&x0.dir==='give')theyRate(id)});
 $('af').addEventListener('submit',e=>{e.preventDefault();const text=$('aText').value.trim();if(!text)return;
  const a={id:nid('a'),pid:'me',sub:$('aSub').value,text,slot:$('aSlot').value,offers:[],status:'open'};
  change(()=>{S.asks.unshift(a);afilt='all'},'Ask posted. Offers show up on the tag.');$('aText').value='';
@@ -843,9 +913,35 @@ $('mCancel').addEventListener('click',()=>$('mdlg').close());
 $('mf').addEventListener('submit',e=>{e.preventDefault();const x=S.sessions.find(s=>s.id===moving),v=$('mSlot').value;if(!x||!v)return;$('mdlg').close();
  change(()=>{x.slot=v},`${x.sub} moved to ${slotName(v)}.`);
  const c=dmFor(x.pid);c.msgs.push({from:'me',text:`I moved ${x.sub} to ${slotName(v)}. Does that work?`,t:fmtT()});c.at=++seq;render();say(c.id,x.pid,'Works for me. See you then!',700)});
+function renderLB(){
+ $('sseg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sv===studView));
+ $('lb').hidden=studView!=='lb';$('allStu').hidden=studView==='lb';
+ const subs=[...new Set(Object.keys(S.elo).map(k=>k.slice(k.indexOf('|')+1)))].filter(sb=>Object.keys(S.elo).some(k=>k.endsWith('|'+sb)&&(k.startsWith('me|')||person(k.slice(0,k.indexOf('|')))))).sort();
+ if(!subs.includes(lbSub))lbSub=S.me.need.find(x=>subs.includes(x))||subs[0]||'';
+ $('lbSub').innerHTML=subs.map(x=>`<option${x===lbSub?' selected':''}>${esc(x)}</option>`).join('');
+ const rows=Object.entries(S.elo).filter(([k])=>k.slice(k.indexOf('|')+1)===lbSub).map(([k,e])=>({pid:k.slice(0,k.indexOf('|')),e})).filter(o=>o.pid==='me'||person(o.pid)).sort((a,b)=>b.e.r-a.e.r);
+ $('lbList').innerHTML=rows.map((o,i)=>{const nm=nameOf(o.pid),last=(o.e.h||[]).slice(-1)[0];return`<div class="lbr${o.pid==='me'?' me':''}"><span class="rk">${i+1}</span>${stk(nm,40)}<div><b>${o.pid==='me'?'You':esc(nm)}</b><span class="mute">${o.e.n} rated session${o.e.n===1?'':'s'}${o.e.n<5?', provisional':''}</span></div><span class="tr"><i style="background:${tierHue(o.e.r)}"></i>${tierOf(o.e.r)}</span><span class="rt">${eloTxt(o.e)}${last!=null?`<small class="${last>=0?'up':'dn'}">${sgn(last)} last</small>`:''}</span><span class="lbb">${o.pid==='me'?'':`<button class="ghost sm" type="button" data-book="${esc(o.pid)}">Request</button>`}</span></div>`}).join('')||'<p class="mute" style="padding:16px 0">No ratings in this subject yet.</p>';
+ $('myRatings').innerHTML=S.me.teach.map(t=>{const e=eloOf('me',t.s);if(!e)return`<div class="rc"><span class="k">${esc(t.s)}</span><b>Unrated</b><span class="mute">Teach a session to get your first rating.</span></div>`;const hh=(e.h||[]).slice(-8),mx=Math.max(1,...hh.map(Math.abs));
+  return`<div class="rc"><span class="k">${esc(t.s)}</span><b>${eloTxt(e)}</b><span class="tr"><i style="background:${tierHue(e.r)}"></i>${tierOf(e.r)}, ${e.n} rated session${e.n===1?'':'s'}</span><span class="spark" role="img" aria-label="Last changes: ${hh.map(sgn).join(', ')}">${hh.map(d=>`<i class="${d<0?'dn':''}" style="height:${Math.round(6+Math.abs(d)/mx*28)}px"></i>`).join('')}</span></div>`}).join('')||'<p class="mute">Add subjects you can teach to get rated.</p>';
+}
+$('lbSub').addEventListener('change',()=>{lbSub=$('lbSub').value;renderLB()});
 function renderThanks(){$('thanks').innerHTML=S.thanks.map(t=>`<div class="tk"><p>${esc(t.text)}</p><div class="who">${stk(nameOf(t.from),30)}<span>${esc(nameOf(t.from))}</span></div></div>`).join('')||'<p class="mute">Notes from students you help show up here.</p>'}
+const TKEY='peartutor-theme',darkQ=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':darkQ.matches};
+function syncThm(){const d=isDark();$('thm').classList.toggle('dk',d);$('thm').setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');$('thm').title=d?'Light mode':'Dark mode'}
+try{const t=localStorage.getItem(TKEY);if(t)document.documentElement.dataset.theme=t}catch(e){}
+syncThm();darkQ.addEventListener('change',syncThm);
+function toggleTheme(btn){
+ const next=isDark()?'light':'dark',r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,H=document.documentElement;
+ const apply=()=>{H.dataset.theme=next;try{localStorage.setItem(TKEY,next)}catch(e){}syncThm()};
+ if(document.startViewTransition&&!RM()){H.classList.add('vt-theme');const t=document.startViewTransition(apply);
+  t.ready.then(()=>H.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.45,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+  t.finished.finally(()=>H.classList.remove('vt-theme'))}
+ else apply();
+ if(!RM())btn.querySelector('svg').animate([{transform:'rotate(-90deg) scale(.4)',opacity:0},{transform:'none',opacity:1}],{duration:450,easing:'cubic-bezier(.3,1.5,.5,1)'});
+}
 function render(){
- renderBar();renderMatches();renderWeek();renderAsks();renderStudents();renderInsights();renderGroups();renderYou();renderThanks();save();
+ renderBar();renderMatches();renderWeek();renderAsks();renderStudents();renderInsights();renderGroups();renderYou();renderThanks();renderLB();save();
  document.body.dataset.view=view;
  document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===view));
  document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -932,12 +1028,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   else change(()=>{S.me.slots.push(id)},`You're free ${slotName(id)}.`)}
  else if(d.done)openDone(d.done);
  else if(d.cancel)change(()=>{S.sessions=S.sessions.filter(s=>s.id!==d.cancel)},'Session cancelled.')
- else if(d.rate){const x=S.sessions.find(s=>s.id===d.rate);if(x){x.rating=+d.n;render();const s=document.querySelector(`[data-rate="${CSS.escape(d.rate)}"][data-n="${d.n}"]`);if(s&&!RM())s.animate([{transform:'scale(1.9) rotate(-20deg)'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.3,1.6,.5,1)'})}}
+ else if(d.rate){const x=S.sessions.find(s=>s.id===d.rate);if(x&&x.dir==='get'){let r;change(()=>{r=rateTutor(x,+d.n)});toast(`${first(nameOf(x.pid))}'s ${x.sub} rating ${r[0]} \u2192 ${r[1]} (${sgn(r[2])}).`,true);const s=document.querySelector(`[data-rate="${CSS.escape(d.rate)}"][data-n="${d.n}"]`);if(s&&!RM())s.animate([{transform:'scale(1.9) rotate(-20deg)'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.3,1.6,.5,1)'})}}
  else if(d.edit)openEdit(d.edit);
  else if(d.del){const p=person(d.del);change(()=>{S.people=S.people.filter(x=>x.id!==d.del)},`${p.name} deleted.`)}
  else if(b.id==='addStu')openEdit(null);
  else if(b.id==='bookBtn')openBook();
  else if(d.af){afilt=d.af;renderAsks()}
+ else if(d.sv){studView=d.sv;renderLB()}
+ else if(b.id==='thm')toggleTheme(b);
  else if(d.chat){cur=d.chat;chatThread=true;render();if(innerWidth>900)$('cIn').focus()}
  else if(d.cback){chatThread=false;render()}
  else if(d.msg){if(person(d.msg))openChat(dmFor(d.msg))}
