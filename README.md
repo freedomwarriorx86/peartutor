@@ -7,11 +7,12 @@ Peer tutoring for students who trade help instead of paying for it. You list wha
 ## What it does
 
 - **Matches** ranks swap partners. Two-way swaps (you teach them, they teach you) come first, and shared free time raises the score.
-- **Week** is a lunch and after-school grid for booking sessions. Mark a session done to rate it and note what you covered.
+- **Week** is a lunch and after-school grid for booking sessions. Move or cancel sessions, and mark one done to rate it and note what you covered.
+- **Chat** has direct messages with swap partners and a group chat for each study group. You can send a session request right in the conversation, and it books with one tap.
 - **Asks** is a help board: post what you're stuck on, offer help on asks in subjects you teach, and accept offers on your own.
 - **Students** lists everyone in the swap, searchable by name or subject.
 - **Insights** shows which subjects need more tutors and suggests study groups at the time most of the students are free.
-- **Your page** shows hours given and received, and badges for swapping, asking and helping.
+- **Your page** shows hours given and received, thank-you notes from students you've helped, and badges for swapping, asking and helping.
 
 The app is a single `index.html` with no build step. It opens with sample students so you can try every feature, and the sample resets when you reload.
 
