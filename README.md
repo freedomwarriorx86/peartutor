@@ -2,7 +2,9 @@
 
 Peer tutoring for students who trade help instead of paying for it. You list what you can teach and what you're stuck on, and PearTutor pairs you with students for two-way swaps.
 
-**Live app:** https://freedomwarriorx86.github.io/peartutor/
+**[Open the live demo](https://freedomwarriorx86.github.io/peartutor/)**
+
+![PearTutor matching two students for a two-way tutoring swap](docs/peartutor.jpg)
 
 ## What it does
 
@@ -16,6 +18,14 @@ Peer tutoring for students who trade help instead of paying for it. You list wha
 
 A switch in the top bar flips between light and dark mode.
 
-The app is a single `index.html` with no build step. It opens with sample students so you can try every feature, and the sample resets when you reload.
+## Run it locally
+
+```bash
+git clone https://github.com/freedomwarriorx86/peartutor
+cd peartutor
+python3 -m http.server 8080   # then open http://localhost:8080
+```
+
+The app is a single `index.html` in plain HTML, CSS and JavaScript, with no build step. It opens with sample students so you can try every feature, and the sample resets when you reload.
 
 Built for CosmoHacks 2026 ("Tech for Student or Community Life").
