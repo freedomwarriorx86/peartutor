@@ -29,3 +29,7 @@ python3 -m http.server 8080   # then open http://localhost:8080
 The app is a single `index.html` in plain HTML, CSS and JavaScript, with no build step. It opens with sample students so you can try every feature, and the sample resets when you reload.
 
 Built for CosmoHacks 2026 ("Tech for Student or Community Life").
+
+## License
+
+MIT. See [LICENSE](LICENSE).
